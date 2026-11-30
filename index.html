@@ -11,7 +11,7 @@
       color: #234438;
       font-family: Arial, sans-serif;
       max-width: 800px;
-      margin: 60px auto;
+      margin: 40px auto;
       padding: 24px;
       line-height: 1.6;
     }
@@ -21,7 +21,21 @@
     }
     h2 {
       color: #52765c;
-      font-size: 24px;
+    }
+    .quest {
+      background: white;
+      border: 1px solid #d5dfd6;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .option {
+      display: block;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #d5dfd6;
+      border-radius: 8px;
+      cursor: pointer;
     }
     button {
       background: #234438;
@@ -31,29 +45,76 @@
       border-radius: 8px;
       font-size: 16px;
       cursor: pointer;
+      margin-top: 12px;
+    }
+    #feedback {
+      background: #e8efe8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .small {
+      font-size: 14px;
+      color: #52765c;
     }
   </style>
 </head>
 <body>
+  <p class="small">AI LEARNING LAB</p>
   <h1>Become more capable.</h1>
   <p>One small task. One new capability.</p>
 
-  <h2>Welcome to your AI learning journey.</h2>
-  <p>Learn to use AI to improve your work,
-     your life, and your ideas.</p>
+  <div class="quest">
+    <p class="small">QUEST 01 · 2 MINUTES</p>
+    <h2>Trust but verify</h2>
+    <p>An AI summarizes a document and includes
+       a specific deadline. What is the strongest
+       way to verify that deadline?</p>
 
-  <button onclick="document.getElementById('lesson').hidden = false">
-    Start your first lesson
-  </button>
+    <label class="option">
+      <input type="radio" name="answer" value="a">
+      Ask the AI if it is confident.
+    </label>
 
-  <div id="lesson" hidden>
-    <h2>Lesson 1: Think with AI</h2>
-    <p>Choose a problem you want to solve.</p>
-    <p>Ask AI to interview you about the problem
-       before suggesting solutions.</p>
-    <p>Reflection: Did AI help you discover
-       something you hadn't considered?</p>
+    <label class="option">
+      <input type="radio" name="answer" value="b">
+      Check the original document.
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="c">
+      Ask another AI for its opinion.
+    </label>
+
+    <button onclick="checkAnswer()">
+      Check answer
+    </button>
+
+    <div id="feedback" role="status" hidden></div>
   </div>
+
+  <script>
+    function checkAnswer() {
+      const answer = document.querySelector(
+        'input[name="answer"]:checked'
+      );
+      const feedback = document.getElementById(
+        'feedback'
+      );
+
+      feedback.hidden = false;
+
+      if (!answer) {
+        feedback.textContent =
+          "Please select an answer first.";
+      } else if (answer.value === "b") {
+        feedback.textContent =
+          "Correct! Checking the original source provides direct evidence. One assessment attempt completed. Mastery not established.";
+      } else {
+        feedback.textContent =
+          "Not quite. AI confidence and agreement do not establish that a claim is true. Check the original source.";
+      }
+    }
+  </script>
 </body>
 </html>
-
